@@ -1,0 +1,26 @@
+# Ambientes virtuais
+.venv/
+venv/
+
+# Caches Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Artefatos gerados
+output/*.xlsx
+data/*.csv
+
+# Ambiente / segredos
+.env
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS
+Thumbs.db
+.DS_Store
+build/
+*.egg-info

@@ -1,0 +1,43 @@
+[project]
+name = "data-analytics-dashboard"
+version = "1.0.0"
+description = "Sales Analytics Dashboard - ingestao, KPIs, relatorio Excel e painel Streamlit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Matheus Raul" }]
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "xlsxwriter>=3.2",
+    "openpyxl>=3.1",
+    "streamlit>=1.37",
+    "loguru>=0.7",
+    "pydantic-settings>=2.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "ruff>=0.6"]
+
+[project.scripts]
+analytics-report = "analytics.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 90
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
